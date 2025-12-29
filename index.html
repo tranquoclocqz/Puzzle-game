@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Picture Puzzle</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background-color: #222222;
+      margin: 0;
+    }
+    .text-white {
+      color: #fff;
+    }
+    .game-container {
+      display: flex;
+      padding: 10px;
+      background-color: #e0e0e0;
+      border: 2px solid #fff;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+      border-radius: 4px;
+      position: relative;
+      margin-top: 20px;
+    }
+    #puzzle-board {
+      width: 400px;
+      height: 400px;
+      position: relative;
+      background-color: #333;
+      border: 2px solid #333;
+      overflow: hidden;
+    }
+    .preview {
+      background-image: url(photo.jpg);
+      background-size: 400px 400px;
+      width: 400px;
+      height: 400px;
+      border: 2px solid #333;
+      margin-right: 20px;
+    }
+    .tile {
+      width: 100px;
+      height: 100px;
+      position: absolute;
+      border: 1px solid rgba(0,0,0,0.2);
+      cursor: pointer;
+      box-sizing: border-box;
+      background-image: url(photo.jpg);
+      background-size: 400px 400px;
+      transition: 0.2s;
+    }
+    .tile:hover {
+      filter: brightness(1.1);
+      z-index: 10;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: rgb(85, 85, 163);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: 0.1s;
+    }
+    button:hover {
+      background: rgb(72, 72, 146);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="text-white">
+    Timer: <span id="timer">00:00:00</span>
+  </div>
+  <div class="text-white">
+    Move: <span id="count_move">0</span>
+  </div>
+  <div class="game-container">
+    <div class="preview"></div>
+    <div id="puzzle-board"></div>
+  </div>
+  <button onclick="newGame()">New game</button>
+  <script src="main.js"></script>
+</body>
+</html>
